@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOPAIPAS_CHILE | Generador VS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+<header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur-xl">
+ <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center gap-3">
+   <div class="w-12 h-12 rounded-2xl flex items-center justify-center border-2 border-amber-200 bg-gradient-to-br from-amber-300 via-orange-500 to-red-700 text-slate-950 font-clash text-2xl shadow-lg shadow-amber-500/20">VS</div>
+   <div><div class="font-clash text-xl sm:text-2xl text-amber-300">SOPAIPAS_CHILE <span class="text-white">VS</span></div><div class="text-[10px] sm:text-xs tracking-[.18em] text-slate-400 uppercase">Clash Royale · Generador de enfrentamientos</div></div>
+  </div>
+  <div class="flex gap-2">
+   <button id="btnCopyPng" class="action">▣ Copiar PNG</button>
+   <button id="btnDownloadPng" class="action action-primary">↓ Descargar flyer</button>
+  </div>
+ </div>
+</header>
+
+<main class="max-w-7xl mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+ <section class="lg:col-span-7 min-w-0">
+  <div class="flex items-center justify-between mb-2 px-1"><div class="section-title">Vista previa del enfrentamiento</div><span class="text-[10px] text-slate-500">PNG · 1280 × 720</span></div>
+  <div class="checkerboard rounded-2xl border border-slate-700 p-2 sm:p-3 shadow-2xl">
+   <canvas id="vsCanvas" width="1280" height="720" class="w-full h-auto rounded-xl shadow-2xl"></canvas>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+   <div id="dropZone1" tabindex="0" class="dropzone p-3 cursor-pointer">
+    <div class="flex justify-between items-center mb-2"><b class="text-xs text-sky-300 uppercase tracking-wider">Jugador 1 · Azul</b><span id="statusP1" class="text-[10px] text-slate-400">Imagen demo</span></div>
+    <div class="flex gap-2"><label class="action flex-1 text-center cursor-pointer bg-sky-700 border-sky-500">Subir captura<input id="fileInput1" type="file" accept="image/*" class="hidden"></label><button id="btnPaste1" class="action">Pegar</button></div>
+   </div>
+   <div id="dropZone2" tabindex="0" class="dropzone p-3 cursor-pointer">
+    <div class="flex justify-between items-center mb-2"><b class="text-xs text-rose-300 uppercase tracking-wider">Jugador 2 · Rojo</b><span id="statusP2" class="text-[10px] text-slate-400">Imagen demo</span></div>
+    <div class="flex gap-2"><label class="action flex-1 text-center cursor-pointer bg-rose-800 border-rose-500">Subir captura<input id="fileInput2" type="file" accept="image/*" class="hidden"></label><button id="btnPaste2" class="action">Pegar</button></div>
+   </div>
+  </div>
+  <p class="text-center text-[10px] text-slate-500 mt-2">También puedes arrastrar una imagen al recuadro o seleccionar el jugador y pegar con <kbd>Ctrl + V</kbd>.</p>
+ </section>
+
+ <aside class="lg:col-span-5 panel rounded-2xl p-4 sm:p-5 space-y-5">
+  <section>
+   <h2 class="section-title mb-3">01 · Fase del torneo</h2>
+   <div id="roundButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+    <button data-round="PRIMERA RONDA" class="action pill-active">Primera ronda</button>
+    <button data-round="SEGUNDA RONDA" class="action">Segunda ronda</button>
+    <button data-round="OCTAVOS DE FINAL" class="action">Octavos</button>
+    <button data-round="CUARTOS DE FINAL" class="action">Cuartos</button>
+    <button data-round="SEMIFINAL" class="action">Semifinal</button>
+    <button data-round="GRAN FINAL" class="action">Gran final</button>
+   </div>
+   <input id="customRoundInput" class="field mt-2" placeholder="O escribe una fase personalizada...">
+  </section>
+  <section class="border-t border-slate-800 pt-4 space-y-3">
+   <h2 class="section-title">02 · Torneo y jugadores</h2>
+   <div><label class="text-[10px] text-slate-400 block mb-1">Nombre del torneo / clan</label><input id="tournamentTitle" class="field" value="TORNEO SOPAIPAS_CHILE"></div>
+   <div class="grid grid-cols-2 gap-2">
+    <div><label class="text-[10px] text-sky-300 block mb-1">Jugador 1</label><input id="p1NameInput" class="field" placeholder="Nombre jugador 1"></div>
+    <div><label class="text-[10px] text-rose-300 block mb-1">Jugador 2</label><input id="p2NameInput" class="field" placeholder="Nombre jugador 2"></div>
+   </div>
+   <button id="btnSwapPlayers" class="action w-full">⇄ Intercambiar jugadores</button>
+  </section>
+  <section class="border-t border-slate-800 pt-4 space-y-3">
+   <h2 class="section-title">03 · Recorte de perfiles</h2>
+   <div class="grid grid-cols-2 gap-2">
+    <button data-mode="squircular" class="mode-btn action pill-active text-left"><b class="block">Radial suave</b><small class="text-slate-400">Captura completa adaptada</small></button>
+    <button data-mode="elliptical" class="mode-btn action text-left"><b class="block">Elíptico directo</b><small class="text-slate-400">Ajuste horizontal</small></button>
+   </div>
+   <div class="flex justify-between text-xs"><label for="warpStrength">Suavizado de esquinas</label><b id="warpStrengthVal" class="text-amber-300">100%</b></div>
+   <input type="range" id="warpStrength" min="50" max="100" value="100">
+  </section>
+  <section class="border-t border-slate-800 pt-4 space-y-3">
+   <h2 class="section-title">04 · Ambiente de arena</h2>
+   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+    <button data-theme="royal" class="theme-btn action pill-active">Arena real</button>
+    <button data-theme="gold" class="theme-btn action">Final oro</button>
+    <button data-theme="fire" class="theme-btn action">Fuego VS</button>
+    <button data-theme="epic" class="theme-btn action">Épico</button>
+   </div>
+  </section>
+  <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-[10px] leading-relaxed text-slate-300">
+   <b class="text-amber-300">Identidad del clan integrada:</b> el PNG incluye el sello «CLASH ROYALE · SOPAIPAS_CHILE», el emblema VS y una firma inferior del torneo.
+  </div>
+ </aside>
+</main>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl opacity-0 pointer-events-none">Listo</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
